@@ -13,6 +13,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: pip install -r requirements.txt
 
-      - run: pytest tests/test_login.py --browser chrome --headless
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run login UI tests
+        run: pytest tests/test_login.py --browser chrome --headless
