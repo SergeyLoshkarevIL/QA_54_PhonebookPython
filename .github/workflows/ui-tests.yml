@@ -19,3 +19,19 @@ jobs:
 
       - name: Run login UI tests
         run: pytest tests/test_login.py --browser chrome --headless
+
+  test-firefox:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run login UI tests
+        run: pytest tests/test_login.py --browser firefox --headless
