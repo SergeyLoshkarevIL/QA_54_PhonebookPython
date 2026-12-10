@@ -18,7 +18,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run login UI tests
-        run: pytest tests/test_login.py --browser chrome --headless
+        run: pytest tests/test_login.py --browser chrome --headless --alluredir=allure-results
 
   test-firefox:
     runs-on: ubuntu-latest
